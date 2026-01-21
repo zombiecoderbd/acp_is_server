@@ -1,0 +1,47 @@
+{
+  "agent_id": "qoder-cursor-mcp-001",
+  "name": "Qoder-Cursor MCP Integration",
+  "version": "1.0.0",
+  "capabilities": [
+    "multi-agent-workflow",
+    "research-summary",
+    "fact-checking",
+    "web-search",
+    "mcp-integration",
+    "editor-linkup"
+  ],
+  "owner": "ZombieCoder",
+  "contact": "zombiecoder@example.com",
+  "location": "http://127.0.0.1:8000",
+  "services": {
+    "crew_server": {
+      "name": "CrewAI Research Drafter",
+      "port": 8000,
+      "endpoint": "http://localhost:8000/sse",
+      "capabilities": ["research-drafting", "summary-generation"]
+    },
+    "smolagents_server": {
+      "name": "Smolagents Research Verifier",
+      "port": 8001,
+      "endpoint": "http://localhost:8001/sse",
+      "capabilities": ["fact-checking", "verification", "web-search"]
+    }
+  },
+  "mcp_config": {
+    "cursor_linkup": {
+      "path": "./cursor_linkup_mcp/server.py",
+      "port": 8002,
+      "capabilities": ["editor-integration", "cursor-linkup"]
+    },
+    "chat_with_code": {
+      "path": "./chat-with-code/app.py",
+      "port": 8003,
+      "capabilities": ["code-assistance", "chat-interface"]
+    },
+    "agent_memory": {
+      "path": "./agent-with-mcp-memory/server.py",
+      "port": 8004,
+      "capabilities": ["memory-management", "persistent-storage"]
+    }
+  }
+}

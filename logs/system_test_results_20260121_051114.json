@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-01-21T05:11:14.295624",
+  "server_health": {
+    "linkup": true,
+    "memory": true
+  },
+  "multilingual_tests": [
+    {
+      "query": "What is artificial intelligence?",
+      "language": "English",
+      "server": "linkup",
+      "status": "SUCCESS",
+      "response_time": 0.001,
+      "timestamp": "2026-01-21T05:11:14.270225"
+    },
+    {
+      "query": "বাংলাদেশের রাজধানী কোন শহর?",
+      "language": "Bangla",
+      "server": "linkup",
+      "status": "SUCCESS",
+      "response_time": 0.009,
+      "timestamp": "2026-01-21T05:11:14.279514"
+    },
+    {
+      "query": "How does machine learning work?",
+      "language": "English",
+      "server": "linkup",
+      "status": "SUCCESS",
+      "response_time": 0.0,
+      "timestamp": "2026-01-21T05:11:14.280513"
+    },
+    {
+      "query": "পাইথন প্রোগ্রামিং এর ব্যবহার কী?",
+      "language": "Bangla",
+      "server": "linkup",
+      "status": "SUCCESS",
+      "response_time": 0.005,
+      "timestamp": "2026-01-21T05:11:14.286623"
+    }
+  ],
+  "browser_endpoint_tests": [
+    {
+      "endpoint": "Linkup Server Health",
+      "url": "http://localhost:8080/health",
+      "server": "linkup",
+      "status": "SUCCESS",
+      "response_time": 0.0,
+      "timestamp": "2026-01-21T05:11:14.294626"
+    },
+    {
+      "endpoint": "Memory Server Health",
+      "url": "http://localhost:8081/health",
+      "server": "memory",
+      "status": "SUCCESS",
+      "response_time": 0.0,
+      "timestamp": "2026-01-21T05:11:14.294626"
+    }
+  ],
+  "summary": {
+    "total_multilingual_tests": 4,
+    "successful_multilingual_tests": 4,
+    "total_endpoint_tests": 2,
+    "successful_endpoint_tests": 2,
+    "overall_server_health": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "system_status": "ACTIVE",
+  "timestamp": "3738.296",
+  "components": {
+    "acp_servers": [
+      {
+        "name": "CrewAI ACP Server",
+        "status": "RUNNING",
+        "pid": 6872
+      },
+      {
+        "name": "Smolagents ACP Server",
+        "status": "RUNNING",
+        "pid": 12712
+      }
+    ],
+    "mcp_servers": [
+      {
+        "name": "Linkup MCP Server",
+        "status": "RUNNING",
+        "pid": 9168
+      },
+      {
+        "name": "Agent Memory MCP Server",
+        "status": "RUNNING",
+        "pid": 2036
+      }
+    ],
+    "dependencies": {
+      "acp": true,
+      "crewai": true,
+      "smolagents": true,
+      "mcp": true,
+      "linkup": true,
+      "llama_index": true,
+      "duckduckgo_search": true,
+      "ddgs": true,
+      "pydantic": true,
+      "toml": true,
+      "aiohttp": true
+    }
+  },
+  "running_processes": [
+    {
+      "name": "Linkup MCP Server",
+      "pid": 9168,
+      "status": "RUNNING"
+    },
+    {
+      "name": "Agent Memory MCP Server",
+      "pid": 2036,
+      "status": "RUNNING"
+    },
+    {
+      "name": "CrewAI ACP Server",
+      "pid": 6872,
+      "status": "RUNNING"
+    },
+    {
+      "name": "Smolagents ACP Server",
+      "pid": 12712,
+      "status": "RUNNING"
+    }
+  ]
+}

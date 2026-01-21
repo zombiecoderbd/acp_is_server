@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | BridgePro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --card: #0f0f0f; --border: #1f1f1f; --accent: #3b82f6; --text: #e2e8f0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        aside { width: 280px; height: 100vh; background: #000; border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; display: flex; flex-direction: column; }
+        main { margin-left: 280px; padding: 2rem; min-height: 100vh; }
+        .nav-link { display: flex; items-center; gap: 0.75rem; padding: 0.85rem 1.5rem; color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600; border-left: 3px solid transparent; }
+        .nav-link.active { background: #1e293b; color: var(--accent); border-left-color: var(--accent); }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; }
+        .input-group { margin-bottom: 1.5rem; }
+        label { display: block; font-size: 10px; font-weight: 900; color: #64748b; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .input-field { width: 100%; background: #000; border: 1px solid #222; padding: 0.8rem; color: white; border-radius: 4px; outline: none; font-family: 'Orbitron'; font-size: 12px; }
+        .input-field:focus { border-color: var(--accent); }
+    </style>
+</head>
+<body>
+    <aside id="main-sidebar"></aside>
+    <main>
+        <header class="mb-10">
+            <h1 class="text-xl font-black font-orbitron italic">SYSTEM <span class="text-blue-500">PREFERENCES</span></h1>
+        </header>
+
+        <div class="max-w-2xl">
+            <div class="card space-y-8">
+                <div class="input-group">
+                    <label>System Identity Name</label>
+                    <input type="text" id="s-name" class="input-field" placeholder="BRIDGEPRO SYSTEM">
+                </div>
+                <div class="input-group">
+                    <label>Logo Abbreviation (Max 3 Chars)</label>
+                    <input type="text" id="s-logo" maxlength="3" class="input-field" placeholder="BP">
+                </div>
+                <div class="pt-4 flex gap-4">
+                    <button onclick="saveSettings()" class="bg-blue-600 px-8 py-3 font-orbitron font-bold italic text-xs">APPLY CHANGES</button>
+                    <button onclick="resetData()" class="text-red-500 text-xs font-bold uppercase tracking-widest">Factory Reset System</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function saveSettings() {
+            const name = document.getElementById('s-name').value;
+            const logo = document.getElementById('s-logo').value;
+            if(!name || !logo) return alert("Fields cannot be empty");
+
+            const data = JSON.parse(localStorage.getItem('bridge_data'));
+            data.settings = { name, logo };
+            localStorage.setItem('bridge_data', JSON.stringify(data));
+            alert("Settings Updated Successfully.");
+            location.reload();
+        }
+
+        function resetData() {
+            if(confirm("DANGER: This will delete all your agents, logs and settings. Proceed?")) {
+                localStorage.clear();
+                location.href = "index.html";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('main-sidebar').innerHTML = `
+                <div class="p-8"><div class="text-blue-600 font-orbitron font-black text-2xl tracking-tighter italic">BPRO</div></div>
+                <nav class="flex-1">
+                    <a href="index.html" class="nav-link">DASHBOARD</a>
+                    <a href="agents.html" class="nav-link">AGENT OPS</a>
+                    <a href="infrastructure.html" class="nav-link">INFRASTRUCTURE</a>
+                    <a href="developer.html" class="nav-link">DEV TOOLS</a>
+                    <a href="maintenance.html" class="nav-link">MAINTENANCE</a>
+                    <a href="settings.html" class="nav-link active">SETTINGS</a>
+                </nav>
+            `;
+            const data = JSON.parse(localStorage.getItem('bridge_data'));
+            document.getElementById('s-name').value = data.settings.name;
+            document.getElementById('s-logo').value = data.settings.logo;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-01-21T05:07:48.633752",
+  "health_tests": [
+    {
+      "server": "Linkup Server",
+      "endpoint": "/health",
+      "url": "http://localhost:8080/health",
+      "status_code": 200,
+      "response_time": 2.05,
+      "status": "SUCCESS",
+      "response": {
+        "status": "ok",
+        "server": "linkup-server",
+        "timestamp": 769.031
+      },
+      "timestamp": "2026-01-21T05:07:38.345628"
+    },
+    {
+      "server": "Agent Memory Server",
+      "endpoint": "/health",
+      "url": "http://localhost:8081/health",
+      "status_code": 200,
+      "response_time": 2.043,
+      "status": "SUCCESS",
+      "response": {
+        "status": "ok",
+        "server": "agent-memory-server",
+        "timestamp": "timestamp"
+      },
+      "timestamp": "2026-01-21T05:07:40.394109"
+    }
+  ],
+  "multilingual_tests": [
+    {
+      "query": "What is artificial intelligence?",
+      "language": "English",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": 422,
+      "response_time": 2.051,
+      "status": "FAILURE",
+      "response_length": 91,
+      "timestamp": "2026-01-21T05:07:42.458547"
+    },
+    {
+      "query": "বাংলাদেশের রাজধানী কোন শহর?",
+      "language": "Bangla",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": 422,
+      "response_time": 2.057,
+      "status": "FAILURE",
+      "response_length": 91,
+      "timestamp": "2026-01-21T05:07:44.519371"
+    },
+    {
+      "query": "How does machine learning work?",
+      "language": "English",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": 422,
+      "response_time": 2.041,
+      "status": "FAILURE",
+      "response_length": 91,
+      "timestamp": "2026-01-21T05:07:46.564704"
+    },
+    {
+      "query": "পাইথন প্রোগ্রামিং এর ব্যবহার কী?",
+      "language": "Bangla",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": 422,
+      "response_time": 2.057,
+      "status": "FAILURE",
+      "response_length": 91,
+      "timestamp": "2026-01-21T05:07:48.629759"
+    }
+  ],
+  "summary": {
+    "total_health_tests": 2,
+    "successful_health_tests": 2,
+    "total_multilingual_tests": 4,
+    "successful_multilingual_tests": 0,
+    "all_servers_accessible": true
+  }
+}

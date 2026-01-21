@@ -1,0 +1,45 @@
+# MCP Configuration for Qoder-Cursor Integration
+
+[cursor_linkup_mcp]
+name = "cursor-linkup-mcp"
+path = "./cursor_linkup_mcp/server.py"
+port = 8002
+capabilities = ["web-search", "rag-query"]
+enabled = true
+
+[chat_with_code]
+name = "chat-with-code"
+path = "./chat-with-code/app.py"
+port = 8003
+capabilities = ["code-assistance", "document-retrieval"]
+enabled = true
+
+[agent_memory]
+name = "agent-with-mcp-memory"
+path = "./agent-with-mcp-memory/server.py"
+port = 8004
+capabilities = ["memory-storage", "persistent-data"]
+enabled = true
+
+# ACP Services Configuration
+[crew_acp_server]
+name = "crew-acp-server"
+path = "./crew_acp_server.py"
+port = 8000
+transport = "sse"
+capabilities = ["research-drafting", "summary-generation"]
+enabled = true
+
+[smolagents_acp_server]
+name = "smolagents-acp-server"
+path = "./smolagents_acp_server.py"
+port = 8001
+transport = "sse"
+capabilities = ["fact-checking", "verification", "web-search"]
+enabled = true
+
+# Global settings
+[global]
+log_level = "INFO"
+timeout = 30
+max_retries = 3

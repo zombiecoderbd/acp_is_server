@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Tools | BridgePro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --card: #0f0f0f; --border: #1f1f1f; --accent: #3b82f6; --text: #e2e8f0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        aside { width: 280px; height: 100vh; background: #000; border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; display: flex; flex-direction: column; }
+        main { margin-left: 280px; padding: 2rem; min-height: 100vh; }
+        .nav-link { display: flex; items-center; gap: 0.75rem; padding: 0.85rem 1.5rem; color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600; border-left: 3px solid transparent; }
+        .nav-link.active { background: #1e293b; color: var(--accent); border-left-color: var(--accent); }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; }
+        .code-area { background: #000; color: #22c55e; font-family: 'Courier New', Courier, monospace; font-size: 12px; padding: 1rem; border: 1px solid #222; min-height: 150px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <aside id="main-sidebar"></aside>
+    <main>
+        <header class="mb-8">
+            <h1 class="text-xl font-black font-orbitron italic">DEVELOPER <span class="text-blue-500">PLAYGROUND</span></h1>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500">API Endpoints</h2>
+                <div class="space-y-4">
+                    <div class="card flex justify-between items-center">
+                        <span class="text-xs font-mono font-bold">/v1/bridge/connect</span>
+                        <span class="text-[10px] bg-green-900/40 text-green-500 px-2 rounded font-bold">GET</span>
+                    </div>
+                    <div class="card flex justify-between items-center">
+                        <span class="text-xs font-mono font-bold">/v1/bridge/sync</span>
+                        <span class="text-[10px] bg-blue-900/40 text-blue-500 px-2 rounded font-bold">POST</span>
+                    </div>
+                </div>
+                
+                <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mt-10">Runtime Editor Status</h2>
+                <div class="card space-y-4">
+                    <div class="flex justify-between items-center border-b border-gray-900 pb-3">
+                        <span class="text-xs">Visual Studio Code</span>
+                        <span class="text-xs text-green-500 font-bold">LINKED</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs">Cursor AI Editor</span>
+                        <span class="text-xs text-gray-600 font-bold">STANDBY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500">Endpoint Test Bench</h2>
+                <div class="card space-y-4">
+                    <input type="text" id="test-payload" class="w-full bg-black border border-gray-800 p-3 rounded text-xs font-mono" placeholder='{"cmd": "ping"}'>
+                    <button onclick="simulateTest()" class="w-full bg-white text-black py-3 font-orbitron font-black italic text-xs">EXECUTE CALL</button>
+                    <div id="test-response" class="code-area">
+                        // Waiting for execution...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function simulateTest() {
+            const resp = document.getElementById('test-response');
+            resp.innerText = "// Connecting to Bridge Node...\n// Sending Payload...\n\n{\n  \"status\": \"success\",\n  \"latency\": \"14ms\",\n  \"node_id\": \"BP_SEC_99\",\n  \"data\": {\n    \"ack\": true\n  }\n}";
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('main-sidebar').innerHTML = `
+                <div class="p-8"><div class="text-blue-600 font-orbitron font-black text-2xl tracking-tighter italic">BPRO</div></div>
+                <nav class="flex-1">
+                    <a href="index.html" class="nav-link">DASHBOARD</a>
+                    <a href="agents.html" class="nav-link">AGENT OPS</a>
+                    <a href="infrastructure.html" class="nav-link">INFRASTRUCTURE</a>
+                    <a href="developer.html" class="nav-link active">DEV TOOLS</a>
+                    <a href="maintenance.html" class="nav-link">MAINTENANCE</a>
+                    <a href="settings.html" class="nav-link">SETTINGS</a>
+                </nav>
+            `;
+        });
+    </script>
+</body>
+</html>

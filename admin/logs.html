@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs | MCP-ACP Bridge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-primary: #0a0a0a; --bg-secondary: #111111; --border-color: #222222; --text-primary: #ffffff; --text-secondary: #94a3b8; --accent-blue: #3b82f6; }
+        body { background-color: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', sans-serif; margin: 0; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        aside { width: 260px; height: 100vh; background: var(--bg-primary); border-right: 1px solid var(--border-color); position: fixed; left: 0; top: 0; display: flex; flex-direction: column; z-index: 50; }
+        main { margin-left: 260px; padding: 2.5rem; min-height: 100vh; }
+        .nav-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; margin: 0.25rem 1rem; border-radius: 0.5rem; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.05); color: white; }
+        .nav-link.active { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); border-left: 3px solid var(--accent-blue); border-radius: 0 0.5rem 0.5rem 0; }
+        .card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 4px; overflow: hidden; }
+    </style>
+</head>
+<body>
+    <aside id="sidebar-container"></aside>
+    <main>
+        <header class="flex justify-between items-center h-16 border-b border-gray-800 mb-8">
+            <div class="text-sm font-medium text-gray-500">System / <span class="text-white">Audit Logs</span></div>
+        </header>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-bold font-orbitron italic">AUDIT LOGS</h2>
+                <button onclick="clearLogs()" class="border border-gray-700 px-4 py-1.5 rounded text-[10px] font-black uppercase text-gray-400 hover:bg-red-900/20 hover:text-red-500">Clear Logs</button>
+            </div>
+
+            <div class="card">
+                <table class="w-full text-left font-mono text-[13px]">
+                    <thead class="bg-gray-900/50">
+                        <tr class="text-[10px] font-black uppercase tracking-widest text-gray-500 border-b border-gray-800">
+                            <th class="py-4 px-6">Timestamp</th>
+                            <th class="py-4 px-6">Module</th>
+                            <th class="py-4 px-6">Event</th>
+                            <th class="py-4 px-6 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const sidebarHTML = `
+            <div class="p-6 flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight">Bridge<span class="text-blue-500">Pro</span></h1>
+            </div>
+            <nav class="flex-1 mt-4">
+                <a href="index.html" class="nav-link" data-page="index.html">Overview</a>
+                <a href="connections.html" class="nav-link" data-page="connections.html">Connections</a>
+                <a href="agents.html" class="nav-link" data-page="agents.html">MCP Agents</a>
+                <a href="config.html" class="nav-link" data-page="config.html">ACP Config</a>
+                <a href="logs.html" class="nav-link" data-page="logs.html">Audit Logs</a>
+            </nav>
+        `;
+
+        function renderLogs() {
+            const logs = JSON.parse(localStorage.getItem('mcp_logs') || '[]');
+            if (logs.length === 0) {
+                // Seed initial logs if empty
+                const initial = [
+                    { time: new Date().toLocaleString(), mod: 'Auth-Bridge', evt: 'Handshake Started', status: 'SUCCESS' },
+                    { time: new Date().toLocaleString(), mod: 'ACP-Kernel', evt: 'Config Reloaded', status: 'SUCCESS' }
+                ];
+                localStorage.setItem('mcp_logs', JSON.stringify(initial));
+                return renderLogs();
+            }
+            const tbody = document.getElementById('logs-body');
+            tbody.innerHTML = logs.map(l => `
+                <tr class="border-b border-gray-800 hover:bg-gray-800/20">
+                    <td class="py-4 px-6 text-gray-500">${l.time}</td>
+                    <td class="py-4 px-6 text-blue-400 font-bold">${l.mod}</td>
+                    <td class="py-4 px-6 text-gray-300">${l.evt}</td>
+                    <td class="py-4 px-6 text-right"><span class="text-green-500 bg-green-500/10 px-2 py-0.5 rounded">${l.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function clearLogs() {
+            localStorage.setItem('mcp_logs', JSON.stringify([]));
+            renderLogs();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('sidebar-container').innerHTML = sidebarHTML;
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if(link.getAttribute('data-page') === 'logs.html') link.classList.add('active');
+            });
+            renderLogs();
+        });
+    </script>
+</body>
+</html>

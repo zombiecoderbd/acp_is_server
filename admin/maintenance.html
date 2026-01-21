@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance | BridgePro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --card: #0f0f0f; --border: #1f1f1f; --accent: #3b82f6; --text: #e2e8f0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        aside { width: 280px; height: 100vh; background: #000; border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; display: flex; flex-direction: column; }
+        main { margin-left: 280px; padding: 2rem; min-height: 100vh; }
+        .nav-link { display: flex; items-center; gap: 0.75rem; padding: 0.85rem 1.5rem; color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600; border-left: 3px solid transparent; }
+        .nav-link.active { background: #1e293b; color: var(--accent); border-left-color: var(--accent); }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; }
+        .log-box { height: 300px; background: #000; border: 1px solid #222; padding: 1rem; font-family: 'Courier New', Courier, monospace; font-size: 11px; overflow-y: scroll; display: flex; flex-direction: column-reverse; }
+    </style>
+</head>
+<body>
+    <aside id="main-sidebar"></aside>
+    <main>
+        <header class="mb-10 flex justify-between items-center">
+            <h1 class="text-xl font-black font-orbitron italic">SYSTEM <span class="text-blue-500">MAINTENANCE</span></h1>
+            <div class="flex gap-4">
+                <button onclick="exportDB()" class="text-[10px] font-bold uppercase tracking-widest text-blue-500 border border-blue-500/20 px-3 py-1 rounded">Export Database</button>
+                <input type="file" id="import-input" class="hidden" onchange="importDB(event)">
+                <button onclick="document.getElementById('import-input').click()" class="text-[10px] font-bold uppercase tracking-widest text-yellow-500 border border-yellow-500/20 px-3 py-1 rounded">Import Database</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500">Server Real-time Logs</h2>
+                <div id="logs-container" class="log-box"></div>
+                <button onclick="clearLogs()" class="text-[10px] font-bold text-gray-600 uppercase hover:text-white">Clear Log Buffer</button>
+            </div>
+
+            <div class="space-y-6">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500">Backup Control</h2>
+                <div class="card space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Auto-Backup Frequency</h4>
+                            <p class="text-[10px] text-gray-500 uppercase">Snapshot every 24 hours</p>
+                        </div>
+                        <div class="w-10 h-5 bg-blue-600 rounded-full flex items-center px-1"><div class="w-3 h-3 bg-white rounded-full ml-auto"></div></div>
+                    </div>
+                    <button onclick="alert('Creating point-in-time recovery snapshot...')" class="w-full bg-[#111] border border-gray-800 py-3 text-xs font-bold uppercase tracking-widest">Create Manual Snapshot Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function exportDB() {
+            const data = localStorage.getItem('bridge_data');
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bridgepro_backup_${Date.now()}.json`;
+            a.click();
+        }
+
+        function importDB(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.agents && parsed.settings) {
+                        localStorage.setItem('bridge_data', e.target.result);
+                        alert("Database Imported Successfully. Refreshing...");
+                        location.reload();
+                    } else { throw new Error("Invalid Format"); }
+                } catch (err) { alert("Error importing database: Invalid File Format."); }
+            };
+            reader.readAsText(file);
+        }
+
+        function renderLogs() {
+            const data = JSON.parse(localStorage.getItem('bridge_data'));
+            const container = document.getElementById('logs-container');
+            container.innerHTML = data.logs.map(l => `
+                <div class="mb-1">
+                    <span class="text-gray-600">[${l.time}]</span> 
+                    <span class="${l.level === 'INFO' ? 'text-blue-500' : 'text-red-500'} font-bold">#${l.level}</span>: 
+                    ${l.msg}
+                </div>
+            `).join('');
+        }
+
+        function clearLogs() {
+            const data = JSON.parse(localStorage.getItem('bridge_data'));
+            data.logs = [{ time: new Date().toLocaleTimeString(), level: 'INFO', msg: 'Logs buffer cleared by administrator.' }];
+            localStorage.setItem('bridge_data', JSON.stringify(data));
+            renderLogs();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('main-sidebar').innerHTML = `
+                <div class="p-8"><div class="text-blue-600 font-orbitron font-black text-2xl tracking-tighter italic">BPRO</div></div>
+                <nav class="flex-1">
+                    <a href="index.html" class="nav-link">DASHBOARD</a>
+                    <a href="agents.html" class="nav-link">AGENT OPS</a>
+                    <a href="infrastructure.html" class="nav-link">INFRASTRUCTURE</a>
+                    <a href="developer.html" class="nav-link">DEV TOOLS</a>
+                    <a href="maintenance.html" class="nav-link active">MAINTENANCE</a>
+                    <a href="settings.html" class="nav-link">SETTINGS</a>
+                </nav>
+            `;
+            renderLogs();
+            
+            // Auto add dummy logs for visual effect
+            setInterval(() => {
+                const data = JSON.parse(localStorage.getItem('bridge_data'));
+                const msgs = ["Packet inspected successfully", "Heartbeat detected from Node_99", "Socket throughput optimized", "Encryption handshake valid"];
+                data.logs.push({ time: new Date().toLocaleTimeString(), level: 'INFO', msg: msgs[Math.floor(Math.random()*msgs.length)] });
+                if(data.logs.length > 50) data.logs.shift();
+                localStorage.setItem('bridge_data', JSON.stringify(data));
+                renderLogs();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

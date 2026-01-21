@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-01-21T05:10:45.085852",
+  "health_tests": [
+    {
+      "server": "Linkup Server",
+      "endpoint": "/health",
+      "url": "http://localhost:8080/health",
+      "status_code": 200,
+      "response_time": 2.081,
+      "status": "SUCCESS",
+      "response": {
+        "status": "ok",
+        "server": "linkup-server",
+        "timestamp": 854.171
+      },
+      "timestamp": "2026-01-21T05:09:03.504053"
+    },
+    {
+      "server": "Agent Memory Server",
+      "endpoint": "/health",
+      "url": "http://localhost:8081/health",
+      "status_code": 200,
+      "response_time": 2.043,
+      "status": "SUCCESS",
+      "response": {
+        "status": "ok",
+        "server": "agent-memory-server",
+        "timestamp": "timestamp"
+      },
+      "timestamp": "2026-01-21T05:09:05.553658"
+    }
+  ],
+  "multilingual_tests": [
+    {
+      "query": "What is artificial intelligence?",
+      "language": "English",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": 500,
+      "response_time": 3.159,
+      "status": "FAILURE",
+      "response_length": 21,
+      "timestamp": "2026-01-21T05:09:08.722424"
+    },
+    {
+      "query": "বাংলাদেশের রাজধানী কোন শহর?",
+      "language": "Bangla",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": null,
+      "response_time": null,
+      "status": "EXCEPTION",
+      "error": "HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)",
+      "timestamp": "2026-01-21T05:09:40.786200"
+    },
+    {
+      "query": "How does machine learning work?",
+      "language": "English",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": null,
+      "response_time": null,
+      "status": "EXCEPTION",
+      "error": "HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)",
+      "timestamp": "2026-01-21T05:10:12.891256"
+    },
+    {
+      "query": "পাইথন প্রোগ্রামিং এর ব্যবহার কী?",
+      "language": "Bangla",
+      "server": "linkup",
+      "endpoint": "/tools/web_search",
+      "url": "http://localhost:8080/tools/web_search",
+      "status_code": null,
+      "response_time": null,
+      "status": "EXCEPTION",
+      "error": "HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=30)",
+      "timestamp": "2026-01-21T05:10:44.975143"
+    }
+  ],
+  "summary": {
+    "total_health_tests": 2,
+    "successful_health_tests": 2,
+    "total_multilingual_tests": 4,
+    "successful_multilingual_tests": 0,
+    "all_servers_accessible": true
+  }
+}
