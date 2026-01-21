@@ -90,4 +90,4 @@ The system follows a microservices architecture where each component serves a sp
 - Ensure Ollama is running and the required models are downloaded
 - Check that all required ports (8000-8004) are available
 - Verify environment variables are properly set
-- Confirm all dependencies are installed
+- Confirm all dependencies are installed# acp_is_server
